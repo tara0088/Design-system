@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Job Notification App - Design System
+   Premium SaaS Design System
+   
+   Import this single file to get the complete design system:
+   @import './styles/index.css';
+   ========================================================================== */
+
+@import './tokens.css';
+@import './components.css';
+@import './layout.css';

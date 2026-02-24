@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Layout System
+   Job Notification App - Premium SaaS Design System
+   
+   Global Layout Structure:
+   [Top Bar] → [Context Header] → [Primary Workspace (70%)] + [Secondary Panel (30%)] → [Proof Footer]
+   ========================================================================== */
+
+@import './tokens.css';
+
+/* ==========================================================================
+   App Container
+   ========================================================================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+}
+
+/* ==========================================================================
+   Top Bar
+   - Left: App name
+   - Center: Progress indicator
+   - Right: Status badge
+   ========================================================================== */
+
+.top-bar {
+  height: var(--top-bar-height);
+  background-color: var(--color-background-elevated);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar__left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.top-bar__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-bar__right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.top-bar__app-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ==========================================================================
+   Context Header
+   - Large serif headline
+   - One-line subtext
+   - Clear purpose
+   ========================================================================== */
+
+.context-header {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.context-header__headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.context-header__subtext {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+  margin: 0;
+  max-width: var(--max-width-text);
+}
+
+/* ==========================================================================
+   Main Content Area
+   Primary Workspace (70%) + Secondary Panel (30%)
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  gap: var(--gap-workspace);
+  padding: 0 var(--space-3) var(--space-4);
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   Primary Workspace
+   - Clean cards
+   - Predictable components
+   - No crowding
+   ========================================================================== */
+
+.workspace {
+  flex: 0 0 var(--workspace-ratio);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    flex: 1;
+  }
+}
+
+.workspace__section {
+  background-color: var(--color-background-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+
+.workspace__section-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-3) 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   Secondary Panel
+   - Step explanation
+   - Copyable prompt box
+   - Buttons styled consistently
+   ========================================================================== */
+
+.secondary-panel {
+  flex: 0 0 var(--panel-ratio);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .secondary-panel {
+    flex: 1;
+  }
+}
+
+.panel-card {
+  background-color: var(--color-background-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+
+.panel-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.panel-card__content {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.panel-card__content p:last-child {
+  margin-bottom: 0;
+}
+
+.panel-card__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Proof Footer
+   Checklist style:
+   □ UI Built
+   □ Logic Working
+   □ Test Passed
+   □ Deployed
+   ========================================================================== */
+
+.proof-footer {
+  background-color: var(--color-background-elevated);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3);
+}
+
+.proof-footer__content {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proof-footer__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  margin-right: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+/* Spacing utilities */
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-5 { margin-bottom: var(--space-5); }
+
+/* Flex utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+
+/* Text utilities */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Width utilities */
+.w-full { width: 100%; }
+.max-w-text { max-width: var(--max-width-text); }
